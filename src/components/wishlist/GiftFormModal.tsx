@@ -178,17 +178,12 @@ export const GiftFormModal: React.FC<GiftFormModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-charcoal/45 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/45 backdrop-blur-sm p-3 pb-20 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="gift-modal-title"
     >
-      <div className="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl border border-gold/30 shadow-2xl overflow-hidden max-h-[92dvh] flex flex-col">
-        {/* Poignée visuelle mobile */}
-        <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-alabaster/70">
-          <span className="w-10 h-1 rounded-full bg-gold/45" />
-        </div>
-
+      <div className="w-full sm:max-w-lg bg-white rounded-3xl border border-gold/30 shadow-2xl overflow-hidden max-h-[82dvh] sm:max-h-[90dvh] flex flex-col">
         {/* En-tête */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-gold/20 bg-alabaster/70 shrink-0">
           <div className="flex items-center gap-2">

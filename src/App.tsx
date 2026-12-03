@@ -37,7 +37,7 @@ const AppShell: React.FC = () => {
     <div className="min-h-screen bg-alabaster flex flex-col">
       <Navbar />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-16 md:pb-14">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-28 md:pb-24">
         {view.type === 'dashboard' && <FamilyDashboard />}
         {view.type === 'my-wishlist' && <MyWishlistView />}
         {view.type === 'couple-wishlist' && (
