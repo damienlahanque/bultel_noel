@@ -73,6 +73,14 @@ export const MyWishlistView: React.FC = () => {
     [gifts]
   );
 
+  const partnerSecretGiftMap = useMemo(() => {
+    const map = new Map<string, GiverGiftDTO>();
+    for (const g of partnerSecretGifts) {
+      map.set(g.id, g);
+    }
+    return map;
+  }, [partnerSecretGifts]);
+
   const filteredGifts = useMemo(() => {
     if (filter === 'all') return gifts;
     return gifts.filter((g) => g.recipient_type === filter);
@@ -218,8 +226,9 @@ export const MyWishlistView: React.FC = () => {
             {partnerName && (
               <>
                 {' '}
-                Cliquez sur l’onglet <strong>« Pour {partnerName} »</strong> pour lui réserver un
-                cadeau en secret.
+                En revanche, les cadeaux individuels <strong>« Pour {partnerName} »</strong>{' '}
+                affichent leurs réservations en temps réel pour que vous puissiez lui faire une
+                surprise !
               </>
             )}
           </span>
@@ -298,16 +307,38 @@ export const MyWishlistView: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filteredGifts.map((gift) => (
-            <OwnerGiftCard
-              key={gift.id}
-              gift={gift}
-              couple={currentCouple}
-              onEdit={handleOpenEdit}
-              onDelete={handleDelete}
-              onToggleFavorite={handleToggleFavorite}
-            />
-          ))}
+          {filteredGifts.map((gift) => {
+            const secretPartnerGift =
+              partnerRole && gift.recipient_type === partnerRole
+                ? partnerSecretGiftMap.get(gift.id)
+                : undefined;
+
+            if (secretPartnerGift) {
+              return (
+                <GiverGiftCard
+                  key={secretPartnerGift.id}
+                  gift={secretPartnerGift}
+                  targetCouple={currentCouple}
+                  busy={busyGiftId === secretPartnerGift.id}
+                  onReserve={handleReservePartnerGift}
+                  onCancelReservation={handleCancelPartnerReservation}
+                  onAddComment={handleAddPartnerComment}
+                  onDeleteComment={handleDeletePartnerComment}
+                />
+              );
+            }
+
+            return (
+              <OwnerGiftCard
+                key={gift.id}
+                gift={gift}
+                couple={currentCouple}
+                onEdit={handleOpenEdit}
+                onDelete={handleDelete}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            );
+          })}
         </div>
       )}
 

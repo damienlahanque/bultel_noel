@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { DEFAULT_FAMILY_CODE } from '../data/seedData';
 import { getMemberFirstName, getPartnerFirstName } from '../lib/format';
 import { getSupabaseClient, isSupabaseConfigured } from '../lib/supabase';
@@ -94,6 +94,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [dataVersion, setDataVersion] = useState(0);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const lastAutoRefreshRef = useRef<number>(0);
 
   const currentMemberName = currentCouple
     ? getMemberFirstName(currentCouple, currentMemberRole)
@@ -229,6 +230,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
   }, [currentCouple, currentMemberRole, isLiveMode, loadFamilyDataForCouple]);
+
+  // Rafraîchissement automatique au retour sur l'onglet / déverrouillage téléphone
+  // (les WebSockets Realtime se mettent en veille sur mobile quand l'app passe en arrière-plan)
+  useEffect(() => {
+    if (!currentCouple) return;
+
+    const triggerSafeRefresh = () => {
+      const now = Date.now();
+      if (now - lastAutoRefreshRef.current < 4000) return;
+      lastAutoRefreshRef.current = now;
+      void loadFamilyDataForCouple(currentCouple.id, currentMemberRole);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        triggerSafeRefresh();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('focus', triggerSafeRefresh);
+    window.addEventListener('online', triggerSafeRefresh);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('focus', triggerSafeRefresh);
+      window.removeEventListener('online', triggerSafeRefresh);
+    };
+  }, [currentCouple, currentMemberRole, loadFamilyDataForCouple]);
 
   const activateCouple = useCallback(
     async (coupleId: string, password: string, memberRole: MemberRole, nickname?: string) => {

@@ -133,7 +133,7 @@ export const Navbar: React.FC = () => {
             >
               {getCoupleInitials(currentCouple)}
             </span>
-            <span className="hidden sm:inline text-sm font-medium text-charcoal max-w-[150px] truncate">
+            <span className="text-xs sm:text-sm font-medium text-charcoal max-w-[92px] sm:max-w-[150px] truncate">
               {currentCouple.partner_2_name ? currentMemberName : displayName}
             </span>
             <ChevronDown className="w-4 h-4 text-slateMuted" />
