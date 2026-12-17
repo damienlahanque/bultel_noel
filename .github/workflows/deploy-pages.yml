@@ -39,7 +39,8 @@ jobs:
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
-          VITE_DEFAULT_FAMILY_CODE: ${{ vars.VITE_DEFAULT_FAMILY_CODE || 'NOEL-LAHANQUE-2026' }}
+          VITE_DEFAULT_FAMILY_CODE: ${{ vars.VITE_DEFAULT_FAMILY_CODE || (github.event.repository.name == 'noel-lahanque' && 'NOEL-LAHANQUE-2026' || 'NOEL-BULTEL-2026') }}
+          VITE_SIMULATION_MODE: ${{ vars.VITE_SIMULATION_MODE || '' }}
         run: npm run build
 
       - name: Fallback SPA (404.html)

@@ -27,7 +27,15 @@ import type {
   UpdateProfileInput,
 } from '../types/database';
 
-const STORAGE_KEY = 'noel_en_famille_db_v2';
+const STORAGE_KEY = 'noel_en_famille_db_v3';
+
+export function resetLocalSimulationDb(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 function generateId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {

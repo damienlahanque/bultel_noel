@@ -223,7 +223,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const handleStorage = (event: StorageEvent) => {
-      if (event.key === 'noel_en_famille_db_v2') {
+      if (event.key === 'noel_en_famille_db_v3') {
         void loadFamilyDataForCouple(currentCouple.id, currentMemberRole);
       }
     };
